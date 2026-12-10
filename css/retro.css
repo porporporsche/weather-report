@@ -141,3 +141,25 @@
 .pd-spark.s1{animation-delay:.12s!important}.pd-spark.s2{animation-delay:.24s!important}.pd-spark.s3{animation-delay:.36s!important}.pd-spark.s4{animation-delay:.48s!important}
 @keyframes pd-spark{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(45deg)}100%{opacity:0;transform:scale(.6) rotate(90deg)}}
 @media (prefers-reduced-motion:reduce){.pd-react .pd-say,.pd-react .pd-blush{animation:none!important;opacity:1}}
+
+/* 3回に1回：お酒を楽しむ場面 */
+.pd-drink{opacity:0}
+.pd-react-drink .pd-pose{visibility:hidden}
+.pd-react-drink[data-drink="whisky"] .d-whisky,.pd-react-drink[data-drink="champagne"] .d-champagne,.pd-react-drink[data-drink="sake"] .d-sake{opacity:1}
+.pd-react-drink .pd-all{animation:pd-sway 1.3s ease-in-out 2}
+@keyframes pd-sway{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}70%{transform:rotate(6deg)}}
+.pd-react-drink .pd-say{animation:pd-say 2.8s ease-out forwards}
+.pd-react-drink .pd-blush{animation:pd-say 2.8s ease-out forwards}
+.pd-react-drink[data-drink="whisky"] .pd-hearts{opacity:1}
+.pd-react-drink[data-drink="whisky"] .pd-heart{animation:pd-heart 1.6s ease-out forwards}
+.pd-react-drink[data-drink="whisky"] .pd-bottle{transform-origin:60px 70px;animation:pd-hug .6s ease-in-out 4 alternate}
+@keyframes pd-hug{from{transform:scale(1)}to{transform:scale(.94,1.03)}}
+.pd-react-drink[data-drink="champagne"] .pd-sparks{opacity:1}
+.pd-react-drink[data-drink="champagne"] .pd-spark{animation:pd-spark 1.2s ease-out forwards}
+.pd-react-drink[data-drink="champagne"] .pd-flute{transform-origin:75px 50px;animation:pd-sip 1.4s ease-in-out 2}
+@keyframes pd-sip{0%,100%{transform:rotate(0)}45%,60%{transform:rotate(-38deg) translate(-3px,1px)}}
+.pd-fizz{transform-box:fill-box;animation:pd-fizz 1s linear infinite}.pd-fizz.f2{animation-delay:.35s}.pd-fizz.f3{animation-delay:.7s}
+@keyframes pd-fizz{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.pd-react-drink[data-drink="sake"] .pd-cup{transform-origin:60px 45px;animation:pd-sake 1.4s ease-in-out 2}
+@keyframes pd-sake{0%,100%{transform:translateY(1px) rotate(0)}50%{transform:translateY(-1px) rotate(-14deg)}}
+@media (prefers-reduced-motion:reduce){.pd-react-drink[data-drink] .pd-drink{animation:none!important}}

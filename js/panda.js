@@ -50,10 +50,27 @@ function hutPanda({wx="cloud",night=false}={}){
       <ellipse cx="50" cy="57" rx="5" ry="7" fill="${K}" transform="rotate(-50 50 57)"/><ellipse cx="70" cy="57" rx="5" ry="7" fill="${K}" transform="rotate(50 70 57)"/>
       ${eyesSleep}<path d="M58 39.5 q2 1 4 0" stroke="${K}" stroke-width=".9" fill="none" stroke-linecap="round"/><circle class="pd-bubble" cx="63.5" cy="38.6" r="1.6" fill="#cfe9ff" stroke="#9cc3e6" stroke-width=".4"/>
       <g font-family="Cormorant Garamond,Georgia,serif" font-weight="600" fill="#fff" stroke="${K}" stroke-width=".35"><text class="pd-z" x="80" y="20" font-size="8">z</text><text class="pd-z z2" x="80" y="20" font-size="10">z</text><text class="pd-z z3" x="80" y="20" font-size="12">Z</text></g></g>`;
+  // 3回に1回のタップで出る、お酒を楽しむ場面（ウイスキー・シャンパン・日本酒）
+  const paw=(x,y,rot)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="7.2" fill="${K}" transform="rotate(${rot} ${x} ${y})"/>`;
+  const drinks=`<g class="pd-drink d-whisky">
+      <g class="pd-bottle"><rect x="51.5" y="47" width="17" height="24" rx="3.5" fill="#b8621f" ${line}/><path d="M53 49 v19" stroke="#e9a35a" stroke-width="1.6" opacity=".7"/>
+        <path d="M55 47.5 Q55 43 57.6 41.5 V37 h4.8 v4.5 Q65 43 65 47.5" fill="#b8621f" ${line}/><rect x="57.2" y="33.5" width="5.6" height="4.4" rx="1" fill="#3a2414"/>
+        <rect x="53.5" y="55" width="13" height="9" rx="1.5" fill="#f4e7c6" stroke="#8a5a2b" stroke-width=".6"/><path d="M56 58.2 h8 M57 61 h6" stroke="#8a5a2b" stroke-width=".8"/></g>
+      ${paw(49,57,62)}${paw(71,57,-62)}${eyesHappy}<path d="M57.4 39.6 q2.6 2.4 5.2 0" stroke="${K}" stroke-width=".9" fill="#b5545c"/></g>
+    <g class="pd-drink d-champagne">
+      <g transform="translate(16 46)"><rect x="0" y="9" width="11" height="19" rx="3" fill="#2f5d3a" ${line}/><path d="M1.5 9 Q2 3 4 1.5 V-4 h3 v5.5 Q9 3 9.5 9 Z" fill="#2f5d3a" ${line}/><rect x="3.4" y="-6" width="4.2" height="5" rx="1" fill="#d9b44a"/><rect x="1.5" y="15" width="8" height="7" fill="#f2ead2"/></g>
+      <g class="pd-flute"><path d="M70.5 25 h9 l-2 15 q-2.5 3 -5 0 z" fill="#fff6d8" fill-opacity=".55" stroke="#9aa7b3" stroke-width=".7"/><path d="M71.2 29 h7.6 l-1.5 10.6 q-2.3 2.6 -4.6 0 z" fill="#f2c84b" opacity=".9"/>
+        <circle class="pd-fizz" cx="74" cy="37" r=".7" fill="#fff"/><circle class="pd-fizz f2" cx="76" cy="38" r=".6" fill="#fff"/><circle class="pd-fizz f3" cx="75" cy="36" r=".5" fill="#fff"/>
+        <path d="M75 42 V50 M71.5 50.5 h7" stroke="#9aa7b3" stroke-width="1"/></g>
+      ${paw(46,56,25)}${paw(75,50,-10)}${eyesHappy}<path d="M57.4 39.2 q2.6 2.6 5.2 0" stroke="${K}" stroke-width=".9" fill="#b5545c"/></g>
+    <g class="pd-drink d-sake">
+      <g transform="translate(92 50)"><path d="M3 0 h6 v3 Q14 10 13 18 Q12 24 6 24 Q0 24 -1 18 Q-2 10 3 3 Z" fill="#f7f3ea" ${line}/><path d="M0 13 Q6 16 12 13" stroke="#3d6fb6" stroke-width="1.6" fill="none"/><path d="M1 18 Q6 21 11 18" stroke="#3d6fb6" stroke-width="1" fill="none"/></g>
+      <g class="pd-cup"><path d="M54.5 39 h11 l-1.6 6.4 h-7.8 z" fill="#f7f3ea" ${line}/><path d="M55.3 41.6 h9.4" stroke="#3d6fb6" stroke-width="1.1"/><path d="M55.6 39.6 h8.8" stroke="#e8d27a" stroke-width="1.2"/></g>
+      ${paw(52,51,-20)}${paw(68,51,20)}${eyesHappy}<circle cx="48.5" cy="38" r="3.6" fill="#ff5c7a" opacity=".75"/><circle cx="71.5" cy="38" r="3.6" fill="#ff5c7a" opacity=".75"/></g>`;
   const name={rain:"雨合羽と長靴で",snow:"ニット帽とマフラーで",hot:"麦わら帽子で",sun:"耳に花をつけて",cloud:""}[wx]||"";
   const label=night?`窓の外でパンダが${wx==="rain"?"雨合羽のまま":""}ナイトキャップをかぶって眠っている`:`窓の外でパンダが${name}遊んだり笹を食べたり眠ったりしている`;
   return `<svg class="hut-panda${night?" pd-night":" pd-cycle"}" viewBox="0 0 120 78" role="button" tabindex="0" data-wx="${wx}" aria-label="${label}（タップすると反応します）">${under}${prop}
-    <g class="pd-all"><g class="pd-breathe">${body}${over}${ears}${head}${hat}${night?sleep:play+eat+sleep}
+    <g class="pd-all"><g class="pd-breathe">${body}${over}${ears}${head}${hat}${night?sleep:play+eat+sleep}${drinks}
       <g class="pd-fx pd-blush"><circle cx="48.5" cy="38" r="3.4" fill="#ff7b93"/><circle cx="71.5" cy="38" r="3.4" fill="#ff7b93"/></g></g></g>
     <g class="pd-fx pd-hearts"><path class="pd-heart h1" d="M46 17 c-3 -2.6 -5 -4.4 -5 -6.6 a2.6 2.6 0 0 1 5 -1 a2.6 2.6 0 0 1 5 1 c0 2.2 -2 4 -5 6.6z" fill="#ff6b8b"/><path class="pd-heart h2" d="M60 11 c-3 -2.6 -5 -4.4 -5 -6.6 a2.6 2.6 0 0 1 5 -1 a2.6 2.6 0 0 1 5 1 c0 2.2 -2 4 -5 6.6z" fill="#ff8fab"/><path class="pd-heart h3" d="M74 17 c-3 -2.6 -5 -4.4 -5 -6.6 a2.6 2.6 0 0 1 5 -1 a2.6 2.6 0 0 1 5 1 c0 2.2 -2 4 -5 6.6z" fill="#ff6b8b"/><path class="pd-heart h4" d="M38 29 c-3 -2.6 -5 -4.4 -5 -6.6 a2.6 2.6 0 0 1 5 -1 a2.6 2.6 0 0 1 5 1 c0 2.2 -2 4 -5 6.6z" fill="#ffb3c6"/><path class="pd-heart h5" d="M82 29 c-3 -2.6 -5 -4.4 -5 -6.6 a2.6 2.6 0 0 1 5 -1 a2.6 2.6 0 0 1 5 1 c0 2.2 -2 4 -5 6.6z" fill="#ffb3c6"/></g><g class="pd-fx pd-sparks"><path class="pd-spark s0" d="M34 26 l1.2 2.8 l2.8 1.2 l-2.8 1.2 l-1.2 2.8 l-1.2 -2.8 l-2.8 -1.2 l2.8 -1.2z" fill="#ffe066"/><path class="pd-spark s1" d="M88 20 l1.2 2.8 l2.8 1.2 l-2.8 1.2 l-1.2 2.8 l-1.2 -2.8 l-2.8 -1.2 l2.8 -1.2z" fill="#ffe066"/><path class="pd-spark s2" d="M30 48 l1.2 2.8 l2.8 1.2 l-2.8 1.2 l-1.2 2.8 l-1.2 -2.8 l-2.8 -1.2 l2.8 -1.2z" fill="#ffe066"/><path class="pd-spark s3" d="M92 48 l1.2 2.8 l2.8 1.2 l-2.8 1.2 l-1.2 2.8 l-1.2 -2.8 l-2.8 -1.2 l2.8 -1.2z" fill="#ffe066"/><path class="pd-spark s4" d="M60 0 l1.2 2.8 l2.8 1.2 l-2.8 1.2 l-1.2 2.8 l-1.2 -2.8 l-2.8 -1.2 l2.8 -1.2z" fill="#ffe066"/></g>
     <g class="pd-fx pd-say"><rect class="pd-say-box" x="30" y="-17" width="60" height="20" rx="10" fill="#fff" stroke="${K}" stroke-width=".9"/><path d="M56 2.4 l5 7 l2 -7.4z" fill="#fff" stroke="${K}" stroke-width=".9" stroke-linejoin="round"/><rect x="54" y=".6" width="10" height="2.6" fill="#fff"/>
@@ -69,19 +86,23 @@ const PANDA_LINES={
   cloud:["くもりもすき","笹おいしいよ","あそぼ！"],
   night:["むにゃ…","まだねむい…","おやすみ…"],
 };
-let PD_LAST="",PD_N=0,PD_T=0;
+// お酒の場面のせりふ（3回に1回のタップ）
+const DRINK_LINES={whisky:["ウイスキー、だいすき♡","この香り、たまらない","ぎゅーっ♡"],champagne:["かんぱーい！","しゅわしゅわ〜","今日もおつかれさま"],sake:["ぷはー、しみる〜","熱燗もいいね","もう一杯だけ…"]};
+let PD_LAST="",PD_N=0,PD_T=0,PD_D=Math.floor(Math.random()*3);
+const PD_DRINKS=["whisky","champagne","sake"];
 function pandaReact(svg){
   const night=svg.classList.contains("pd-night"),lines=PANDA_LINES[night?"night":svg.dataset.wx]||PANDA_LINES.cloud;
-  PD_N++;let r=night?"sleepy":["jump","spin","talk"].filter(x=>x!==PD_LAST)[Math.floor(Math.random()*2)];
-  if(!night&&PD_N%5===0)r="love";
-  PD_LAST=r;
-  const say=r==="love"?"だいすき！":lines[Math.floor(Math.random()*lines.length)];
+  PD_N++;let r=night?"sleepy":["jump","spin","talk"].filter(x=>x!==PD_LAST)[Math.floor(Math.random()*2)],drink="";
+  if(PD_N%3===0){r="drink";drink=night?"sake":PD_DRINKS[PD_D++%PD_DRINKS.length];}
+  else if(!night&&PD_N%5===0)r="love";
+  PD_LAST=r;svg.dataset.drink=drink;
+  const say=r==="drink"?(night?"寝る前に一杯…":DRINK_LINES[drink][Math.floor(Math.random()*DRINK_LINES[drink].length)]):r==="love"?"だいすき！":lines[Math.floor(Math.random()*lines.length)];
   const t=svg.querySelector(".pd-say-text"),box=svg.querySelector(".pd-say-box");
   if(t&&box){t.textContent=say;const w=Math.max(36,say.length*10.2+16),x=Math.min(66-w/2,74-w*.35);box.setAttribute("width",w.toFixed(1));box.setAttribute("x",x.toFixed(1));t.setAttribute("x",(x+w/2).toFixed(1));}
-  svg.classList.remove("pd-react","pd-react-jump","pd-react-spin","pd-react-talk","pd-react-love","pd-react-sleepy");
+  svg.classList.remove("pd-react","pd-react-jump","pd-react-spin","pd-react-talk","pd-react-love","pd-react-sleepy","pd-react-drink");
   void svg.getBoundingClientRect();
   svg.classList.add("pd-react","pd-react-"+r);
-  clearTimeout(PD_T);PD_T=setTimeout(()=>svg.classList.remove("pd-react","pd-react-"+r),2000);
+  clearTimeout(PD_T);PD_T=setTimeout(()=>svg.classList.remove("pd-react","pd-react-"+r),r==="drink"?2800:2000);
   try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
 }
 document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest(".hut-panda");if(s)pandaReact(s);});
