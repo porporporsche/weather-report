@@ -1,0 +1,45 @@
+/* ===== レトロ（アナログ計器）: 木の盤に真鍮の計器。テーマに関係なく同じ見た目 ===== */
+.retro{--wood1:#5a3b22;--wood2:#6e4a2c;--brass:#c39a48;--paper:#f4ead2;--ink2:#2b2118;
+  border-radius:16px;padding:16px 14px 18px;display:grid;gap:14px;color:#f4ead2;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 23px),linear-gradient(180deg,var(--wood2),var(--wood1));
+  box-shadow:inset 0 0 0 3px #3e2715,inset 0 0 22px rgba(0,0,0,.45);font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+.retro-head{display:flex;flex-direction:column;align-items:center;gap:2px}
+.retro-plate{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.32em;font-size:15px;color:#3a2610;padding:4px 18px;border-radius:4px;
+  background:linear-gradient(180deg,#f0d896,#c39a48 60%,#9a7330);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 2px 4px rgba(0,0,0,.4)}
+.retro-sub{font-size:12px;letter-spacing:.4em;color:#e9d7ae;opacity:.85}
+.retro-grid{display:grid;gap:14px 12px;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);grid-template-areas:"baro baro" "thermo hygro" "thermo wind" "card card"}
+.ri{margin:0;display:grid;justify-items:center;align-content:start;gap:6px;min-width:0}
+.ri svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.ri-baro{grid-area:baro} .ri-baro svg{max-width:340px}
+.ri-thermo{grid-area:thermo} .ri-thermo svg{max-width:120px}
+.ri-hygro{grid-area:hygro} .ri-wind{grid-area:wind} .ri-hygro svg,.ri-wind svg{max-width:190px}
+.ri-card{grid-area:card;justify-items:stretch}
+.ri figcaption{text-align:center;font-size:12.5px;line-height:1.55;color:#f4ead2}
+.ri figcaption b{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:600;color:#ffe6a6}
+.ri figcaption span{font-size:11.5px;color:#e2cfa3}
+.retro svg text{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;fill:#2b2118}
+.retro svg .rn{font-family:"Cormorant Garamond",Georgia,serif;font-size:12px;font-weight:600}
+.retro svg .rn.sm{font-size:10px}
+.retro svg .rz{font-size:13px;font-weight:700} .retro svg .rz.sm{font-size:10.5px}
+.retro svg .rt{font-size:15px;font-weight:700;letter-spacing:.1em} .retro svg .rt.sm{font-size:12px}
+.retro svg .rs{font-family:"Cormorant Garamond",Georgia,serif;font-size:10px;letter-spacing:.12em}
+.retro svg .rs.blue{fill:#2c4f7c;font-family:"Zen Old Mincho",serif;letter-spacing:0;font-weight:700}
+.retro svg .rd{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;font-weight:600;fill:#ffe6a6;letter-spacing:.06em}
+.retro svg .rv{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-weight:600}
+.rneedle{transition:transform 1.6s cubic-bezier(.34,1.45,.5,1)}
+.rneedle.main polygon,.rneedle.main circle{fill:#1f1710}
+.rneedle.set polygon,.rneedle.set circle{fill:#b8893b}
+.rmerc{transition:transform 1.8s cubic-bezier(.3,1.2,.5,1)}
+@media (prefers-reduced-motion:reduce){.rneedle,.rmerc{transition:none}}
+.retro-card{background:linear-gradient(180deg,#f8f0db,#efe2c0);color:#2b2118;border-radius:4px;padding:14px 16px 12px;position:relative;
+  box-shadow:0 3px 8px rgba(0,0,0,.45);font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(120,90,40,.16) 23px 24px),linear-gradient(180deg,#f8f0db,#efe2c0)}
+.retro-card::before,.retro-card::after{content:"";position:absolute;top:7px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dc9a,#8a6424)}
+.retro-card::before{left:8px} .retro-card::after{right:8px}
+.rc-h{text-align:center;font-weight:700;letter-spacing:.5em;font-size:15px;border-bottom:2px double #2b2118;padding-bottom:4px;margin-bottom:6px}
+.rc-d{text-align:center;font-size:12px;margin-bottom:6px}
+.rc-l{font-size:13.5px;line-height:1.85}
+.rc-l span{display:inline-block;width:3.2em;font-weight:700;color:#a8321e}
+.rc-f{text-align:right;font-size:12px;margin-top:6px}
+@media (max-width:380px){.retro-grid{grid-template-columns:minmax(0,.55fr) minmax(0,1fr)}.rc-l{font-size:12.5px}}
+@media (min-width:1024px){.retro{padding:20px 24px 24px}.retro-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.5fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"baro thermo hygro wind" "baro thermo card card";align-items:start}.ri-baro svg{max-width:400px}.ri-thermo svg{max-width:130px}}
