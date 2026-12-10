@@ -72,3 +72,22 @@
 @media (min-width:1024px){.retro{padding:20px 24px 24px}
   .hut-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.55fr) minmax(0,.9fr);grid-template-areas:"baro house thermo wind" "baro signs signs signs" "board board board board"}
   .hut-glass,.hut-glass svg{height:200px}}
+
+/* 窓の景色のアニメーション */
+@keyframes hw-drift{from{transform:translateX(0)}to{transform:translateX(-342px)}}
+.hw-cloud{animation:hw-drift 80s linear infinite}
+.hw-cloud.slow{animation-duration:130s}
+@keyframes hw-rain{from{transform:translate(0,0)}to{transform:translate(-56px,150px)}}
+.hw-rain{animation:hw-rain .75s linear infinite}
+@keyframes hw-snow{from{transform:translate(0,0)}to{transform:translate(14px,150px)}}
+.hw-snow.a{animation:hw-snow 9s linear infinite}
+.hw-snow.b{animation:hw-snow 14s linear infinite}
+@keyframes hw-tw{0%,100%{opacity:1}50%{opacity:.2}}
+.hw-star{animation:hw-tw 3s ease-in-out infinite}
+@keyframes hw-glow{0%,100%{opacity:.18}50%{opacity:.42}}
+.hw-halo{animation:hw-glow 5s ease-in-out infinite}
+@keyframes hw-bird{0%{transform:translate(-50px,58px)}100%{transform:translate(400px,18px)}}
+.hw-bird{animation:hw-bird 26s linear infinite}
+@keyframes hw-flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.6)}}
+.hw-wing{animation:hw-flap .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.hut-glass *{animation:none!important}}

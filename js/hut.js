@@ -19,22 +19,38 @@ const HUT_SKY={
   dusk:{sun:["#E8875E","#F9CF8E","#6A5D78","#3F5A37"],part:["#D98466","#F1C69A","#665B74","#3D5636"],cloud:["#9C8A8E","#D3C2B6","#5D5866","#3B5034"],rain:["#6B6872","#A9A2A2","#4E4F5A","#344A2F"],snow:["#A39BA8","#DCD3D6","#77738A","#D9E0EA"],storm:["#4C4552","#7F7580","#3D3946","#2E4229"]},
   night:{sun:["#0F1A33","#2A3B66","#26304D","#1F3324"],part:["#142039","#33426A","#283250","#1F3324"],cloud:["#1E2433","#3A4256","#2A3040","#1E2E22"],rain:["#1A2029","#353D4A","#262C36","#1C2A20"],snow:["#1B2440","#3A4877","#2C3555","#C9D3DF"],storm:["#14181F","#2C323C","#22272F","#18241B"]},
 };
+// 窓の景色のアニメーション：雲が流れ、雨や雪が降り、星がまたたく（動きを減らす設定では止まる）
+function hutFx(o){
+  const rnd=i=>{const x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x);};
+  let back="",front="";
+  if(o.stars)back+=`<g fill="#fff">${[[40,20,1.4],[96,34,1.2],[150,14,1.6],[212,30,1.2],[318,18,1.4],[236,52,1.1],[18,46,1],[182,44,1],[280,40,1.2],[66,8,1]].map(([x,y,r],i)=>`<circle class="hw-star" style="animation-delay:${(i*0.73%3).toFixed(2)}s" cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`;
+  if(o.sun)back+=`<circle class="hw-halo" cx="${o.sx}" cy="${o.sy}" r="28" fill="${o.sc}"/><circle cx="${o.sx}" cy="${o.sy}" r="16" fill="${o.sc}"/>`;
+  if(o.bird)back+=`<g class="hw-bird"><path class="hw-wing" d="M0 0 q4 -4 8 0 q4 -4 8 0" stroke="#2f3a44" stroke-width="1.4" fill="none" stroke-linecap="round"/><path class="hw-wing" style="animation-delay:.2s" d="M22 8 q3 -3 6 0 q3 -3 6 0" stroke="#2f3a44" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>`;
+  if(o.cloud){const cl=(x,y,s)=>`<ellipse cx="${x}" cy="${y}" rx="${44*s}" ry="${12*s}"/><ellipse cx="${x+26*s}" cy="${y-6*s}" rx="${26*s}" ry="${11*s}"/>`;
+    const lay=(arr,cls,op)=>`<g class="hw-cloud ${cls}" fill="#fff" opacity="${op}">${[0,342].map(dx=>arr.map(([x,y,s])=>cl(x+dx,y,s)).join("")).join("")}</g>`;
+    back+=lay(o.part?[[70,30,1]]:[[70,24,1],[236,26,1.1]],"",o.cloudOp)+(o.part?"":lay([[150,12,.7],[310,16,.6]],"slow",o.cloudOp*.7));}
+  if(o.rain){let d="";for(let i=0;i<70;i++){const x=rnd(i)*420,y=-150+rnd(i+99)*300;d+=`M${x.toFixed(0)} ${y.toFixed(0)} l-6 16 `;}
+    front+=`<g class="hw-rain" stroke="#D7E3EE" stroke-width="1.4" opacity=".8"><path d="${d}"/></g>`;}
+  if(o.snow)[[0,2.2,"a"],[50,1.5,"b"]].forEach(([off,r,c])=>{let s="";for(let i=0;i<34;i++){const x=rnd(i+off)*360-10,y=-150+rnd(i+off+300)*300;s+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}"/>`;}
+    front+=`<g class="hw-snow ${c}" fill="#fff">${s}</g>`;});
+  return {back,front};
+}
 function hutWindow(main){
   const ph=hutPhase(main),k=wmo(main.current.weather_code)[1],[s1,s2,mt,hl]=HUT_SKY[ph][k]||HUT_SKY[ph].cloud;
   const sun=(k==="sun"||k==="part")&&ph!=="night",moon=ph==="night"&&(k==="sun"||k==="part"),stars=ph==="night"&&k!=="rain"&&k!=="storm"&&k!=="cloud";
   const rain=k==="rain"||k==="storm",snow=k==="snow",cloud=k==="part"||k==="cloud"||rain||snow;
   const sunY=ph==="dawn"||ph==="dusk"?58:34,sunX=ph==="dusk"?60:ph==="dawn"?290:262;
+  const fx=hutFx({stars,sun,sx:sunX,sy:sunY,sc:ph==="day"?"#FFE08A":"#FFC27A",bird:sun&&ph!=="night",cloud,part:k==="part",cloudOp:rain?.35:k==="part"?.85:.6,rain,snow});
+  fx.back=fx.back.replace(/(<g class="hw-cloud)/,"<!--c-->$1");if(!fx.back.includes("<!--c-->"))fx.back+="<!--c-->";
   const label=`窓の外：${{dawn:"朝",day:"昼",dusk:"夕方",night:"夜"}[ph]}・${wmo(main.current.weather_code)[0]}`;
   return `<svg viewBox="0 0 342 150" preserveAspectRatio="none" role="img" aria-label="${label}"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient></defs>
     <rect width="342" height="150" fill="url(#hsky)"/>
-    ${sun?`<circle cx="${sunX}" cy="${sunY}" r="16" fill="${ph==="day"?"#FFE08A":"#FFC27A"}"/>`:""}${moon?`<path d="M268 22a14 14 0 1 0 12 22a11 11 0 0 1-12-22z" fill="#F4E7B8"/>`:""}
-    ${stars?`<g fill="#fff"><circle cx="40" cy="20" r="1.4"/><circle cx="96" cy="34" r="1.2"/><circle cx="150" cy="14" r="1.6"/><circle cx="212" cy="30" r="1.2"/><circle cx="318" cy="18" r="1.4"/><circle cx="236" cy="52" r="1.1"/></g>`:""}
-    ${cloud?`<g fill="#fff" opacity="${rain?.35:k==="part"?.85:.6}"><ellipse cx="70" cy="${k==="part"?30:24}" rx="44" ry="12"/><ellipse cx="96" cy="${k==="part"?24:18}" rx="26" ry="11"/>${k!=="part"?`<ellipse cx="236" cy="26" rx="50" ry="13"/><ellipse cx="262" cy="18" rx="28" ry="11"/>`:""}</g>`:""}
+    ${fx.back.split("<!--c-->")[0]}${moon?`<path d="M268 22a14 14 0 1 0 12 22a11 11 0 0 1-12-22z" fill="#F4E7B8"/>`:""}
+    ${fx.back.split("<!--c-->")[1]||""}
     <path d="M0 118 L48 70 L78 92 L128 40 L170 84 L206 58 L250 96 L292 62 L342 104 L342 150 L0 150 Z" fill="${mt}"/>
     <path d="M128 40 L114 56 L124 54 L132 60 L142 52 Z M292 62 L282 74 L292 72 L300 76 Z M48 70 L40 80 L50 78 L56 82 Z" fill="${ph==="night"?"#B9C3D3":"#F7F9FB"}"/>
     <path d="M0 132 L60 118 L130 128 L210 116 L290 126 L342 120 L342 150 L0 150 Z" fill="${hl}"/>
-    ${rain?`<g stroke="#D7E3EE" stroke-width="1.5" opacity=".85"><path d="M30 10 l-6 16 M90 30 l-6 16 M150 6 l-6 16 M210 26 l-6 16 M270 12 l-6 16 M320 36 l-6 16 M60 60 l-6 16 M180 50 l-6 16 M300 70 l-6 16 M120 84 l-6 16 M240 90 l-6 16"/></g>`:""}
-    ${snow?`<g fill="#fff"><circle cx="30" cy="30" r="2.2"/><circle cx="84" cy="58" r="2"/><circle cx="140" cy="22" r="2.4"/><circle cx="196" cy="64" r="2"/><circle cx="246" cy="28" r="2.2"/><circle cx="318" cy="52" r="2"/><circle cx="112" cy="96" r="2"/><circle cx="280" cy="98" r="2"/></g>`:""}
+    ${fx.front}
     <rect x="168" y="0" width="6" height="150" fill="#3B2312"/><rect x="0" y="72" width="342" height="5" fill="#3B2312"/>
     <path d="M10 0 L70 0 L18 150 L-40 150 Z" fill="#fff" opacity=".10"/><path d="M190 0 L215 0 L170 150 L145 150 Z" fill="#fff" opacity=".07"/></svg>`;
 }
