@@ -7,10 +7,11 @@
   body{font-size:15.5px}
   .wrap{max-width:1280px;position:relative;column-gap:24px;row-gap:0;
     grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
-    grid-template-areas:"bar bar" "away away" "msg msg" "nowcast nowcast" "idx idx" "run run" "hero radar" "hours hours" "week days" "retro retro" "foot foot";
+    grid-template-areas:"bar bar" "away away" "msg msg" "alerts alerts" "nowcast nowcast" "idx idx" "run run" "hero radar" "hours hours" "week days" "retro retro" "foot foot";
     padding-top:24px}
   .nowrow{display:contents}
   .a-run{grid-area:run}
+  .a-alerts{grid-area:alerts} .a-alerts:empty{display:none}
   .a-nowcast{grid-area:nowcast} .a-idx{grid-area:idx}
   .a-nowcast,.a-idx{align-self:start}
   .a-retro{grid-area:retro}
@@ -72,7 +73,7 @@
 /* スマホ・タブレット：タブで画面を切り替える */
 @media (max-width:1023px){
   #switchBtn{display:none}
-  body:not([data-tab="now"]) .a-run, body:not([data-tab="now"]) .a-nowcast, body:not([data-tab="now"]) .a-idx, body:not([data-tab="now"]) .a-hero, body:not([data-tab="now"]) .a-hours{display:none!important}
+  body:not([data-tab="now"]) .a-run, body:not([data-tab="now"]) .a-nowcast, body:not([data-tab="now"]) .a-alerts, body:not([data-tab="now"]) .a-idx, body:not([data-tab="now"]) .a-hero, body:not([data-tab="now"]) .a-hours{display:none!important}
   body:not([data-tab="radar"]) .a-radar{display:none!important}
   body:not([data-tab="week"]) .a-days, body:not([data-tab="week"]) .a-week, body:not([data-tab="week"]) .a-foot{display:none!important}
   body[data-tab="city"] .a-sheet{display:grid!important}

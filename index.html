@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#0F161B" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>天気と気圧</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%233346A8'/%3E%3Cpath d='M9 19a10 10 0 0 1 14 0' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M16 19l4-6' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -34,12 +36,14 @@
     <div class="sec"><span class="label">世界</span><div class="chips" id="chipsWorld"></div></div>
     <div class="sec"><span class="label">登録地点</span><div class="chips" id="chipsSaved"></div><div><button type="button" class="ghost" id="saveHere">＋ 登録</button></div></div>
     <div class="sec prefs-wrap"><span class="label">表示の設定</span>
+      <details class="prefs"><summary>アラート（画面上部の帯）</summary><div id="prefAlerts"></div></details>
       <details class="prefs"><summary>生活の指数</summary><div id="prefIdx"></div></details>
       <details class="prefs"><summary>「いま」の並べ替え</summary><div id="prefLayout"></div></details>
     </div>
   </section>
 
   <div id="pageMsg" class="a-msg"></div>
+  <div id="alerts" class="a-alerts" aria-live="polite"></div>
 
   <section class="sec a-nowcast" id="nowcast" aria-label="次の2時間の雨">
     <div class="card nc"><div class="nc-clock" id="ncClock" aria-hidden="true"></div>
@@ -118,6 +122,8 @@
   <section class="sec a-week">
     <div class="row"><span class="label">8日間<span class="tapword">（タップで時間ごと・モデル別）</span></span><span class="sub">気温は4モデルの中央値</span></div>
     <div class="card week" id="week"><div class="skel">読み込み中…</div></div>
+    <details class="card rf" id="runfind"><summary><span class="label">走れる時間を探す</span><span class="sub" id="rfCond"></span></summary>
+      <div class="rf-form" id="rfForm"></div><div class="rf-out" id="rfOut"></div></details>
     <p class="relnote">信頼度：<b>A</b> 4モデルの最高気温の差が2℃未満で、雨の有無も一致　<b>B</b> 差が4℃未満で、雨の判断が割れたのは1モデルまで　<b>C</b> それ以外（予報が外れやすい）</p>
   </section>
 
@@ -157,6 +163,8 @@
 <script src="js/nowcast.js"></script>
 <script src="js/indices.js"></script>
 <script src="js/prefs.js"></script>
+<script src="js/alerts.js"></script>
+<script src="js/runfind.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

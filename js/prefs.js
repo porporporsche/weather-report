@@ -44,7 +44,7 @@ function placesUI(){
 }
 function prefsInit(){
   EXTRA_HOOKS.push(()=>placesUI());
-  layoutApply();idxPrefsUI();placesUI();
+  layoutApply();idxPrefsUI();placesUI();alPrefsUI();rfUI();
   $("saveHere").onclick=()=>{const c=cur(),v=placesGet();const name=(c.name||"").replace(/^試し用：/,"")||"地点";
     v.push({name,lat:+(+c.lat).toFixed(3),lon:+(+c.lon).toFixed(3)});store.set("wx.places",v.slice(0,8));placesUI();};
 }

@@ -152,3 +152,5 @@ setTab((location.hash||"").slice(1)||"now",{scroll:false});
 prefsInit();
 header();
 goHome(true);
+// 案7 ホーム画面に置く（公開ページのときだけ）
+if("serviceWorker" in navigator&&!MOCK&&location.protocol==="https:")window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
