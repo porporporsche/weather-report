@@ -52,6 +52,37 @@ function hutPanda({wx="cloud",night=false}={}){
       <g font-family="Cormorant Garamond,Georgia,serif" font-weight="600" fill="#fff" stroke="${K}" stroke-width=".35"><text class="pd-z" x="80" y="20" font-size="8">z</text><text class="pd-z z2" x="80" y="20" font-size="10">z</text><text class="pd-z z3" x="80" y="20" font-size="12">Z</text></g></g>`;
   const name={rain:"雨合羽と長靴で",snow:"ニット帽とマフラーで",hot:"麦わら帽子で",sun:"耳に花をつけて",cloud:""}[wx]||"";
   const label=night?`窓の外でパンダが${wx==="rain"?"雨合羽のまま":""}ナイトキャップをかぶって眠っている`:`窓の外でパンダが${name}遊んだり笹を食べたり眠ったりしている`;
-  return `<svg class="hut-panda${night?" pd-night":" pd-cycle"}" viewBox="0 0 120 78" role="img" aria-label="${label}">${under}${prop}
-    <g class="pd-breathe">${body}${over}${ears}${head}${hat}${night?sleep:play+eat+sleep}</g></svg>`;
+  return `<svg class="hut-panda${night?" pd-night":" pd-cycle"}" viewBox="0 0 120 78" role="button" tabindex="0" data-wx="${wx}" aria-label="${label}（タップすると反応します）">${under}${prop}
+    <g class="pd-all"><g class="pd-breathe">${body}${over}${ears}${head}${hat}${night?sleep:play+eat+sleep}
+      <g class="pd-fx pd-blush"><circle cx="48.5" cy="38" r="3.4" fill="#ff7b93"/><circle cx="71.5" cy="38" r="3.4" fill="#ff7b93"/></g></g></g>
+    <g class="pd-fx pd-hearts"><path class="pd-heart h1" d="M46 17 c-3 -2.6 -5 -4.4 -5 -6.6 a2.6 2.6 0 0 1 5 -1 a2.6 2.6 0 0 1 5 1 c0 2.2 -2 4 -5 6.6z" fill="#ff6b8b"/><path class="pd-heart h2" d="M60 11 c-3 -2.6 -5 -4.4 -5 -6.6 a2.6 2.6 0 0 1 5 -1 a2.6 2.6 0 0 1 5 1 c0 2.2 -2 4 -5 6.6z" fill="#ff8fab"/><path class="pd-heart h3" d="M74 17 c-3 -2.6 -5 -4.4 -5 -6.6 a2.6 2.6 0 0 1 5 -1 a2.6 2.6 0 0 1 5 1 c0 2.2 -2 4 -5 6.6z" fill="#ff6b8b"/><path class="pd-heart h4" d="M38 29 c-3 -2.6 -5 -4.4 -5 -6.6 a2.6 2.6 0 0 1 5 -1 a2.6 2.6 0 0 1 5 1 c0 2.2 -2 4 -5 6.6z" fill="#ffb3c6"/><path class="pd-heart h5" d="M82 29 c-3 -2.6 -5 -4.4 -5 -6.6 a2.6 2.6 0 0 1 5 -1 a2.6 2.6 0 0 1 5 1 c0 2.2 -2 4 -5 6.6z" fill="#ffb3c6"/></g><g class="pd-fx pd-sparks"><path class="pd-spark s0" d="M34 26 l1.2 2.8 l2.8 1.2 l-2.8 1.2 l-1.2 2.8 l-1.2 -2.8 l-2.8 -1.2 l2.8 -1.2z" fill="#ffe066"/><path class="pd-spark s1" d="M88 20 l1.2 2.8 l2.8 1.2 l-2.8 1.2 l-1.2 2.8 l-1.2 -2.8 l-2.8 -1.2 l2.8 -1.2z" fill="#ffe066"/><path class="pd-spark s2" d="M30 48 l1.2 2.8 l2.8 1.2 l-2.8 1.2 l-1.2 2.8 l-1.2 -2.8 l-2.8 -1.2 l2.8 -1.2z" fill="#ffe066"/><path class="pd-spark s3" d="M92 48 l1.2 2.8 l2.8 1.2 l-2.8 1.2 l-1.2 2.8 l-1.2 -2.8 l-2.8 -1.2 l2.8 -1.2z" fill="#ffe066"/><path class="pd-spark s4" d="M60 0 l1.2 2.8 l2.8 1.2 l-2.8 1.2 l-1.2 2.8 l-1.2 -2.8 l-2.8 -1.2 l2.8 -1.2z" fill="#ffe066"/></g>
+    <g class="pd-fx pd-say"><rect class="pd-say-box" x="30" y="-17" width="60" height="20" rx="10" fill="#fff" stroke="${K}" stroke-width=".9"/><path d="M56 2.4 l5 7 l2 -7.4z" fill="#fff" stroke="${K}" stroke-width=".9" stroke-linejoin="round"/><rect x="54" y=".6" width="10" height="2.6" fill="#fff"/>
+      <text class="pd-say-text" x="60" y="-3.4" font-size="10" text-anchor="middle" fill="${K}" font-family="Zen Kaku Gothic New,sans-serif" font-weight="700"></text></g></svg>`;
 }
+
+/* ---------- パンダをタップしたときの反応 ---------- */
+const PANDA_LINES={
+  rain:["雨、たのしいね！","長靴ぴちゃぴちゃ","かっぱ、にあう？"],
+  snow:["さむいね〜","雪だるまできたよ","マフラーぬくぬく"],
+  hot:["あついね〜","かき氷たべたい","ぼうし、にあう？"],
+  sun:["いいお天気！","おさんぽ行こ","お花つけたよ"],
+  cloud:["くもりもすき","笹おいしいよ","あそぼ！"],
+  night:["むにゃ…","まだねむい…","おやすみ…"],
+};
+let PD_LAST="",PD_N=0,PD_T=0;
+function pandaReact(svg){
+  const night=svg.classList.contains("pd-night"),lines=PANDA_LINES[night?"night":svg.dataset.wx]||PANDA_LINES.cloud;
+  PD_N++;let r=night?"sleepy":["jump","spin","talk"].filter(x=>x!==PD_LAST)[Math.floor(Math.random()*2)];
+  if(!night&&PD_N%5===0)r="love";
+  PD_LAST=r;
+  const say=r==="love"?"だいすき！":lines[Math.floor(Math.random()*lines.length)];
+  const t=svg.querySelector(".pd-say-text"),box=svg.querySelector(".pd-say-box");
+  if(t&&box){t.textContent=say;const w=Math.max(36,say.length*10.2+16),x=Math.min(66-w/2,74-w*.35);box.setAttribute("width",w.toFixed(1));box.setAttribute("x",x.toFixed(1));t.setAttribute("x",(x+w/2).toFixed(1));}
+  svg.classList.remove("pd-react","pd-react-jump","pd-react-spin","pd-react-talk","pd-react-love","pd-react-sleepy");
+  void svg.getBoundingClientRect();
+  svg.classList.add("pd-react","pd-react-"+r);
+  clearTimeout(PD_T);PD_T=setTimeout(()=>svg.classList.remove("pd-react","pd-react-"+r),2000);
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+}
+document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest(".hut-panda");if(s)pandaReact(s);});
+document.addEventListener("keydown",e=>{const s=e.target;if((e.key==="Enter"||e.key===" ")&&s&&s.classList&&s.classList.contains("hut-panda")){e.preventDefault();pandaReact(s);}});

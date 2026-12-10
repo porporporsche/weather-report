@@ -115,3 +115,29 @@
 .pd-ripple{transform-box:fill-box;transform-origin:center;opacity:0;animation:pd-ripple 1.8s ease-out infinite}.pd-ripple.r2{animation-delay:.9s}
 @keyframes pd-ripple{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
 @media (prefers-reduced-motion:reduce){.pd-cycle .pd-play,.pd-cycle .pd-sleep{display:none}.pd-cycle .pd-eat{opacity:1}.hut-panda *{animation:none!important}}
+
+/* パンダをタップしたときの反応 */
+.hut-glass .hut-panda{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.hut-glass .hut-panda:focus-visible{outline:2px solid #ffe066;outline-offset:2px;border-radius:8px}
+.pd-fx{opacity:0}
+.pd-all{transform-origin:60px 72px}
+.pd-react-jump .pd-all,.pd-react-love .pd-all{animation:pd-jump .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pd-jump{0%{transform:translateY(0) scale(1.08,.9)}35%{transform:translateY(-14px) scale(.95,1.06)}70%{transform:translateY(0) scale(1.06,.94)}100%{transform:none}}
+.pd-react-spin .pd-all{animation:pd-spin 1s ease-in-out;transform-origin:60px 48px}
+@keyframes pd-spin{0%{transform:rotate(0)}60%{transform:rotate(380deg)}100%{transform:rotate(360deg)}}
+.pd-react-talk .pd-all,.pd-react-sleepy .pd-all{animation:pd-wiggle .7s ease-in-out}
+@keyframes pd-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.pd-react .pd-say{animation:pd-say 2s ease-out forwards}
+@keyframes pd-say{0%{opacity:0;transform:translateY(4px)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+.pd-react .pd-blush{animation:pd-say 2s ease-out forwards}
+.pd-react-jump .pd-hearts,.pd-react-love .pd-hearts,.pd-react-talk .pd-hearts{opacity:1}
+.pd-react-love .pd-hearts .pd-heart,.pd-react-jump .pd-hearts .h2,.pd-react-jump .pd-hearts .h1,.pd-react-jump .pd-hearts .h3,.pd-react-talk .pd-hearts .h2{animation:pd-heart 1.6s ease-out forwards}
+.pd-heart{opacity:0;transform-box:fill-box;transform-origin:center}
+.pd-heart.h2{animation-delay:.1s!important}.pd-heart.h3{animation-delay:.2s!important}.pd-heart.h4{animation-delay:.3s!important}.pd-heart.h5{animation-delay:.4s!important}
+@keyframes pd-heart{0%{opacity:0;transform:translateY(6px) scale(.4)}25%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-16px) scale(.9)}}
+.pd-react-spin .pd-sparks,.pd-react-love .pd-sparks{opacity:1}
+.pd-spark{opacity:0;transform-box:fill-box;transform-origin:center}
+.pd-react-spin .pd-spark,.pd-react-love .pd-spark{animation:pd-spark 1.2s ease-out forwards}
+.pd-spark.s1{animation-delay:.12s!important}.pd-spark.s2{animation-delay:.24s!important}.pd-spark.s3{animation-delay:.36s!important}.pd-spark.s4{animation-delay:.48s!important}
+@keyframes pd-spark{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(45deg)}100%{opacity:0;transform:scale(.6) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.pd-react .pd-say,.pd-react .pd-blush{animation:none!important;opacity:1}}
