@@ -1,12 +1,12 @@
 // 案7 ホーム画面に置く：画面の部品を端末に保存し、電波がなくても開けるようにする。
 // 画面の部品は「通信を先に試し、だめなら保存分」なので、GitHubを更新すれば次に開いたとき新しい画面になる。
 // 予報データは保存しない（前回の予報はページ側が localStorage に持っている）。
-const CORE = "wx-core-v1", LIB = "wx-lib-v1";
+const CORE = "wx-core-v2", LIB = "wx-lib-v1";
 const FILES = ["./", "index.html", "manifest.webmanifest",
   "css/base.css", "css/layout.css", "css/retro.css", "css/features.css",
   "js/util.js", "js/data.js", "js/render.js", "js/radar.js", "js/chart.js", "js/run.js", "js/retro.js",
-  "js/nowcast.js", "js/indices.js", "js/prefs.js", "js/alerts.js", "js/runfind.js", "js/history.js", "js/app.js",
-  "icons/icon-192.png", "icons/icon-512.png"];
+  "js/hut-lines.js", "js/hut.js", "js/nowcast.js", "js/indices.js", "js/prefs.js", "js/alerts.js", "js/runfind.js", "js/normals.js", "js/app.js",
+  "img/wall.jpg", "img/wood.jpg", "img/chalk.jpg", "icons/icon-192.png", "icons/icon-512.png"];
 const LIB_HOSTS = ["cdnjs.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", e => {
