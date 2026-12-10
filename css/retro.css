@@ -91,3 +91,27 @@
 @keyframes hw-flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.6)}}
 .hw-wing{animation:hw-flap .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:reduce){.hut-glass *{animation:none!important}}
+
+/* 窓の外のパンダ */
+.hut-glass{position:relative}
+.hut-glass .hut-panda{position:absolute;right:4%;bottom:-1px;height:47%;width:auto;overflow:visible;pointer-events:none}
+.pd-cycle .pd-pose{opacity:0;animation:pd-pose 30s linear infinite}
+.pd-cycle .pd-play{animation-delay:0s}.pd-cycle .pd-eat{animation-delay:-20s}.pd-cycle .pd-sleep{animation-delay:-10s}
+@keyframes pd-pose{0%{opacity:1}31%{opacity:1}33.5%{opacity:0}97.5%{opacity:0}100%{opacity:1}}
+.pd-wave{transform-origin:78px 47px;animation:pd-wave .7s ease-in-out infinite alternate}
+@keyframes pd-wave{from{transform:rotate(-28deg)}to{transform:rotate(14deg)}}
+.pd-ball{animation:pd-ball .65s cubic-bezier(.3,0,.7,1) infinite alternate}
+@keyframes pd-ball{from{translate:0 0}to{translate:0 -15px}}
+.pd-bamboo{animation:pd-munch .45s ease-in-out infinite alternate}
+@keyframes pd-munch{from{transform:translate(0,0)}to{transform:translate(-1px,2px)}}
+.pd-chew{transform-box:fill-box;transform-origin:center;animation:pd-chew .45s ease-in-out infinite alternate}
+@keyframes pd-chew{from{transform:scaleY(.3)}to{transform:scaleY(1.1)}}
+.pd-breathe{transform-origin:60px 72px;animation:pd-breathe 2.6s ease-in-out infinite alternate}
+@keyframes pd-breathe{from{transform:scale(1,1)}to{transform:scale(1.015,1.035)}}
+.pd-bubble{transform-box:fill-box;transform-origin:left center;animation:pd-bubble 2.6s ease-in-out infinite alternate}
+@keyframes pd-bubble{from{transform:scale(.5)}to{transform:scale(1.5)}}
+.pd-z{opacity:0;animation:pd-z 3.6s ease-out infinite}.pd-z.z2{animation-delay:1.2s}.pd-z.z3{animation-delay:2.4s}
+@keyframes pd-z{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(14px,-16px)}}
+.pd-ripple{transform-box:fill-box;transform-origin:center;opacity:0;animation:pd-ripple 1.8s ease-out infinite}.pd-ripple.r2{animation-delay:.9s}
+@keyframes pd-ripple{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){.pd-cycle .pd-play,.pd-cycle .pd-sleep{display:none}.pd-cycle .pd-eat{opacity:1}.hut-panda *{animation:none!important}}

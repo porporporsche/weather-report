@@ -104,7 +104,9 @@ function hutQuote(main){
 }
 function renderHut(main){
   if(!$("hutWindow"))return;
-  $("hutWindow").innerHTML=hutWindow(main);
+  const k=wmo(main.current.weather_code)[1],t=main.current.temperature_2m??15;
+  const pw=k==="rain"||k==="storm"?"rain":k==="snow"?"snow":(k==="sun"||k==="part")&&main.current.is_day?(t>=25?"hot":"sun"):"cloud";
+  $("hutWindow").innerHTML=hutWindow(main)+hutPanda({wx:pw,night:hutPhase(main)==="night"});
   $("hutHouse").innerHTML=hutHouse(main.current.relative_humidity_2m??50);
   $("hutHouseCap").textContent=`ウェザーハウス　湿度 ${R(main.current.relative_humidity_2m)}%`;
   $("hutSigns").innerHTML=hutSigns(main).map(([a,b])=>`<div class="sign"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join("");
