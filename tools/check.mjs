@@ -70,9 +70,9 @@ if (existsSync(fx)) {
   const names = readdirSync(fx).filter(f => f.endsWith(".json"));
   for (const f of names) {
     try { JSON.parse(readFileSync(join(fx, f), "utf8")); } catch { errors.push(`fixtures/${f} がJSONとして読めません`); }
-    const m = f.match(/^(.+)-(main|models)\.json$/);
-    if (!m) warns.push(`fixtures/${f} は「名前-main.json」「名前-models.json」の形になっていません`);
-    else if (!names.includes(`${m[1]}-${m[2] === "main" ? "models" : "main"}.json`)) warns.push(`fixtures/${f} の相方がありません`);
+    const m = f.match(/^(.+)-(main|models|air)\.json$/);
+    if (!m) warns.push(`fixtures/${f} は「名前-main.json」「名前-models.json」「名前-air.json」の形になっていません`);
+    else if (m[2] !== "air" && !names.includes(`${m[1]}-${m[2] === "main" ? "models" : "main"}.json`)) warns.push(`fixtures/${f} の相方がありません`);
   }
 }
 

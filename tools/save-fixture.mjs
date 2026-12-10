@@ -17,14 +17,15 @@ const url = params => { const u = new URL("https://api.open-meteo.com/v1/forecas
 
 const main = url({ latitude: lat, longitude: lon, timezone: "auto", forecast_days: 8, wind_speed_unit: "ms",
   current: "temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,precipitation,is_day",
-  hourly: "temperature_2m,dew_point_2m,precipitation_probability,precipitation,weather_code,pressure_msl,is_day,wind_speed_10m,wind_direction_10m",
+  hourly: "temperature_2m,dew_point_2m,precipitation_probability,precipitation,weather_code,pressure_msl,is_day,wind_speed_10m,wind_direction_10m,relative_humidity_2m,apparent_temperature,cloud_cover,uv_index,wind_gusts_10m",
   minutely_15: "precipitation", forecast_minutely_15: 8,
-  daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant" });
+  daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant,uv_index_max,sunshine_duration,sunrise,sunset,wind_gusts_10m_max" });
+const air = (() => { const u = new URL("https://air-quality-api.open-meteo.com/v1/air-quality"); for (const [k, v] of Object.entries({ latitude: lat, longitude: lon, timezone: "auto", forecast_days: 3, hourly: "pm2_5" })) u.searchParams.set(k, v); return u; })();
 const models = url({ latitude: lat, longitude: lon, timezone: "auto", forecast_days: 8, models: MODELS.join(","),
   hourly: "pressure_msl,temperature_2m,precipitation", daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum" });
 
 mkdirSync(join(ROOT, "fixtures"), { recursive: true });
-for (const [kind, u] of [["main", main], ["models", models]]) {
+for (const [kind, u] of [["main", main], ["models", models], ["air", air]]) {
   const r = await fetch(u);
   if (!r.ok) { console.log(`取得に失敗しました（${kind}: HTTP ${r.status}）`); process.exit(1); }
   const out = join(ROOT, "fixtures", `${name}-${kind}.json`);

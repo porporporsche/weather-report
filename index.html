@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/retro.css">
+<link rel="stylesheet" href="css/features.css">
 </head>
 <body>
 <div class="wrap">
@@ -31,9 +32,24 @@
     <div id="searchOut"></div>
     <div class="sec"><span class="label">日本</span><div class="chips" id="chipsJP"></div></div>
     <div class="sec"><span class="label">世界</span><div class="chips" id="chipsWorld"></div></div>
+    <div class="sec"><span class="label">登録地点</span><div class="chips" id="chipsSaved"></div><div><button type="button" class="ghost" id="saveHere">＋ 登録</button></div></div>
+    <div class="sec prefs-wrap"><span class="label">表示の設定</span>
+      <details class="prefs"><summary>生活の指数</summary><div id="prefIdx"></div></details>
+      <details class="prefs"><summary>「いま」の並べ替え</summary><div id="prefLayout"></div></details>
+    </div>
   </section>
 
   <div id="pageMsg" class="a-msg"></div>
+
+  <section class="sec a-nowcast" id="nowcast" aria-label="次の2時間の雨">
+    <div class="card nc"><div class="nc-clock" id="ncClock" aria-hidden="true"></div>
+      <div class="nc-body"><span class="label">次の2時間の雨</span><div class="nc-text" id="ncText"><span class="spin">◌</span> 読み込み中…</div><div class="sub" id="ncSub"></div></div></div>
+  </section>
+
+  <section class="sec a-idx" id="idx" aria-label="生活の指数">
+    <div class="row"><span class="label" id="idxTitle">生活の指数</span><span class="sub">押すと時間ごと</span></div>
+    <div class="idx-grid" id="idxGrid"><div class="card skel">読み込み中…</div></div>
+  </section>
 
   <section class="run a-run" id="run" aria-label="ランニングの走りやすさ">
     <div class="run-now">
@@ -138,6 +154,9 @@
 <script src="js/chart.js"></script>
 <script src="js/run.js"></script>
 <script src="js/retro.js"></script>
+<script src="js/nowcast.js"></script>
+<script src="js/indices.js"></script>
+<script src="js/prefs.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

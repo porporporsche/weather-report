@@ -19,9 +19,9 @@ function fetchMain(lat,lon){
   const u=new URL("https://api.open-meteo.com/v1/forecast");
   Object.entries({latitude:lat,longitude:lon,timezone:"auto",forecast_days:8,wind_speed_unit:"ms",
     current:"temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,precipitation,is_day",
-    hourly:"temperature_2m,dew_point_2m,precipitation_probability,precipitation,weather_code,pressure_msl,is_day,wind_speed_10m,wind_direction_10m",
+    hourly:"temperature_2m,dew_point_2m,precipitation_probability,precipitation,weather_code,pressure_msl,is_day,wind_speed_10m,wind_direction_10m,relative_humidity_2m,apparent_temperature,cloud_cover,uv_index,wind_gusts_10m",
     minutely_15:"precipitation",forecast_minutely_15:8,
-    daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant"
+    daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant,uv_index_max,sunshine_duration,sunrise,sunset,wind_gusts_10m_max"
   }).forEach(([k,v])=>u.searchParams.set(k,v));
   return getJSONRetry(u);
 }
@@ -31,6 +31,13 @@ function fetchModels(lat,lon){
   Object.entries({latitude:lat,longitude:lon,timezone:"auto",forecast_days:8,models:MODELS.map(m=>m[0]).join(","),
     hourly:"pressure_msl,temperature_2m,precipitation",daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum"
   }).forEach(([k,v])=>u.searchParams.set(k,v));
+  return getJSON(u);
+}
+// 大気の質（PM2.5）。取れなくても他の表示には影響させない
+function fetchAir(lat,lon){
+  if(MOCK)return getJSON(`fixtures/${MOCK}-air.json`).catch(()=>null);
+  const u=new URL("https://air-quality-api.open-meteo.com/v1/air-quality");
+  Object.entries({latitude:lat,longitude:lon,timezone:"auto",forecast_days:3,hourly:"pm2_5"}).forEach(([k,v])=>u.searchParams.set(k,v));
   return getJSON(u);
 }
 async function reverseName(lat,lon){

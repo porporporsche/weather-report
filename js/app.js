@@ -36,7 +36,7 @@ async function loadWeather(){
     $("pageMsg").innerHTML="";
     const cached=loadCache(place);
     const emptyMods={daily:{},hourly:{time:[]}};
-    render(main,(cached&&cached.mods)||emptyMods,place); renderRun(main); renderRetro(main);
+    render(main,(cached&&cached.mods)||emptyMods,place); renderRun(main); renderRetro(main); renderExtras(main);
     saveCache(place,main,(cached&&cached.mods)||emptyMods);
     maybeRadar(place);
     modsP.then(mods=>{ if(s!==seq||!mods)return; try{render(main,mods,place);}catch(_){} saveCache(place,main,mods); });
@@ -46,7 +46,7 @@ async function loadWeather(){
     const c=loadCache(place);
     const why=e.net?"通信がつながりませんでした":"予報サービスがエラーを返しました";
     if(c){
-      try{render(c.main,c.mods,place);renderRun(c.main);renderRetro(c.main);maybeRadar(place);}catch(_){}
+      try{render(c.main,c.mods,place);renderRun(c.main);renderRetro(c.main);renderExtras(c.main);maybeRadar(place);}catch(_){}
       $("pageMsg").innerHTML=`<div class="msg">${why}（${esc(e.message||e)}）。${esc(new Date(c.at).toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}))} に取得したデータを表示しています。<button class="retry" id="retryBtn">再読み込み</button></div>`;
     }else{
       $("pageMsg").innerHTML=`<div class="msg">${why}（${esc(e.message||e)}）。電波の良い場所で「再読み込み」を押してください。<button class="retry" id="retryBtn">再読み込み</button></div>`;
@@ -60,7 +60,7 @@ async function loadWeather(){
 let lastRadar={k:"",t:0};
 function maybeRadar(place){const k=place.lat.toFixed(2)+","+place.lon.toFixed(2);if(k===lastRadar.k&&Date.now()-lastRadar.t<300000&&RADAR.frames.length)return;lastRadar={k,t:Date.now()};loadRadar(place.lat,place.lon);}
 // 前回のデータがあれば、通信を待たずにすぐ表示する
-function paintCached(place){const c=loadCache(place);if(!c)return false;try{render(c.main,c.mods,place);renderRun(c.main);renderRetro(c.main);$("updated").textContent="前回のデータを表示中・最新を取得しています…";return true}catch(_){return false}}
+function paintCached(place){const c=loadCache(place);if(!c)return false;try{render(c.main,c.mods,place);renderRun(c.main);renderRetro(c.main);renderExtras(c.main);$("updated").textContent="前回のデータを表示中・最新を取得しています…";return true}catch(_){return false}}
 const kmBetween=(a,b)=>{const R0=6371,dl=(b.lat-a.lat)*Math.PI/180,dn=(b.lon-a.lon)*Math.PI/180,x=Math.sin(dl/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dn/2)**2;return 2*R0*Math.asin(Math.sqrt(x))};
 async function locate(){
   $("pageMsg").innerHTML="";
@@ -149,5 +149,6 @@ matchMedia("(min-width:1024px)").addEventListener?.("change",()=>{ if(!isDesk())
 document.body.dataset.tab="now";
 setTab((location.hash||"").slice(1)||"now",{scroll:false});
 
+prefsInit();
 header();
 goHome(true);

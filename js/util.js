@@ -10,7 +10,9 @@ const MODELS=[["jma_seamless","気象庁","--m1"],["ecmwf_ifs025","ECMWF","--m2"
 const MOCK=(m=>m&&/^[a-z0-9-]+$/.test(m)?m:null)(new URLSearchParams(location.search).get("mock"));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const store={get(k,d){if(MOCK)return d;try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){if(MOCK)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// モック中は保存せず、開いている間だけ覚えておく
+const MOCK_MEM={};
+const store={get(k,d){if(MOCK)return k in MOCK_MEM?JSON.parse(MOCK_MEM[k]):d;try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){if(MOCK){MOCK_MEM[k]=JSON.stringify(v);return;}try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 let home=store.get("wx.home",null);   // last GPS fix {lat,lon,name}
 let view=null;                         // null = 現在地, else {lat,lon,name}
