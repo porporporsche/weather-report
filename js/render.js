@@ -38,6 +38,7 @@ function render(main,mods,place){
     return {t,i,code:d.weather_code[i],hi:med(his),lo:med(los),pop:d.precipitation_probability_max[i],rain:d.precipitation_sum[i],
       wind:d.wind_speed_10m_max[i],wdir:d.wind_direction_10m_dominant[i],press:dp[t]||{},
       spread:hv.length?Math.max(...hv)-Math.min(...hv):0,
+      rel:reliability(Object.values(hiM),Object.values(md("precipitation_sum",i))),
       models:MODELS.map(([m,label])=>({label,code:md("weather_code",i)[m],hi:hiM[m],lo:loM[m],rain:md("precipitation_sum",i)[m],pr:mp[m]&&mp[m][t]}))};
   });
   const wd=t=>"日月火水木金土"[new Date(t+"T12:00:00").getDay()];
@@ -49,7 +50,7 @@ function render(main,mods,place){
     <dl class="kv"><dt>降水確率</dt><dd class="num">${x.pop??"—"}%（${(x.rain??0).toFixed(1)}mm）</dd>
     <dt>気圧</dt><dd class="num">${R(x.press.min)}〜${R(x.press.max)}hPa <span class="chip ${x.press.level}">影響度 ${x.press.level}</span></dd>
     <dt>風</dt><dd>${dirJ(x.wdir)} 最大${x.wind!=null?x.wind.toFixed(1):"—"}m/s</dd>
-    <dt>予報の一致</dt><dd class="agree ${x.spread>=4?"split":""}">${x.spread>=4?`ばらつき大（最高気温の差 ${x.spread.toFixed(0)}℃）`:"各モデルほぼ一致"}</dd></dl>
+    <dt>予報の信頼度</dt><dd><span class="chip rel${x.rel.g==="—"?"N":x.rel.g}">${x.rel.g}</span> <span class="sub">${esc(x.rel.why)}</span></dd></dl>
     <button type="button" class="more" data-open="${i}">時間ごとの予報 ▾</button></article>`).join("");
   $("twoDays").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const el=$("week").querySelectorAll("details")[+b.dataset.open];if(el){el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"})}});
   const wmn=Math.min(...days.map(x=>x.lo)),wmx=Math.max(...days.map(x=>x.hi)),span=Math.max(1,wmx-wmn);
@@ -57,13 +58,24 @@ function render(main,mods,place){
     return `<details><summary>
       <div class="d ${cls}">${md2(x.t)}<small>${w}${i===0?" 今日":i===1?" 明日":""}</small></div>${icon(x.code,26)}
       <div class="mid"><div class="range num"><span class="l" style="text-align:right">${R(x.lo)}°</span><span class="track"><b style="left:${(x.lo-wmn)/span*100}%;right:${100-(x.hi-wmn)/span*100}%"></b></span><span class="h">${R(x.hi)}°</span></div>
-        <div class="meta num"><span class="p">☂${x.pop??"—"}%</span><span>${esc(wmo(x.code)[0])}</span>${x.spread>=4?'<span class="agree split">ばらつき大</span>':""}</div></div>
+        <div class="meta num"><span class="p">☂${x.pop??"—"}%</span><span>${esc(wmo(x.code)[0])}</span><span class="chip rel${x.rel.g==="—"?"N":x.rel.g}" style="font-size:11px;padding:0 7px">信頼度${x.rel.g}</span></div></div>
       <div class="right"><span class="chip ${x.press.level}">${x.press.level}</span><span class="sub num">${R(x.press.min)}–${R(x.press.max)}</span></div>
     </summary><div class="detail">${dayHours(h,x.t,i===0?ni:0)}<table><tr><th>モデル</th><th>天気</th><th>最高</th><th>最低</th><th>雨量</th><th>気圧</th></tr>
       ${x.models.map(m=>`<tr><td>${m.label}</td><td>${m.code!=null?esc(wmo(m.code)[0]):"—"}</td><td class="num h">${R(m.hi)}</td><td class="num l">${R(m.lo)}</td><td class="num">${m.rain!=null?m.rain.toFixed(1):"—"}</td><td class="num">${m.pr?R(m.pr.min)+"–"+R(m.pr.max):"—"}</td></tr>`).join("")}
-    </table><div class="sub" style="margin-top:6px">気圧の最大6時間低下 ${x.press.drop!=null?x.press.drop.toFixed(1):"—"}hPa</div></div></details>`}).join("");
+    </table><div class="sub" style="margin-top:6px">信頼度 ${x.rel.g}：${esc(x.rel.why)} ・ 気圧の最大6時間低下 ${x.press.drop!=null?x.press.drop.toFixed(1):"—"}hPa</div></div></details>`}).join("");
 }
 
+// 予報の信頼度：4モデルの最高気温の差と、雨（1mm以上）の判断が割れているかで A・B・C
+function reliability(his,rains){
+  const t=his.filter(v=>v!=null),r=rains.filter(v=>v!=null);
+  if(t.length<3)return{g:"—",why:"モデルの予報がそろっていません"};
+  const sp=Math.max(...t)-Math.min(...t),wet=r.filter(v=>v>=1).length,split=r.length>=3?Math.min(wet,r.length-wet):0;
+  const rw=!r.length?"":wet===0?"雨なしで一致":wet===r.length?"雨ありで一致":`雨は${r.length}モデル中${wet}つ`;
+  const why=`最高気温の差 ${sp.toFixed(1)}℃${rw?"・"+rw:""}`;
+  if(sp<2&&split===0)return{g:"A",why};
+  if(sp<4&&split<=1)return{g:"B",why};
+  return{g:"C",why};
+}
 function dayHours(h,ymd,from){
   const idx=[];h.time.forEach((t,i)=>{if(t.slice(0,10)===ymd&&i>=from)idx.push(i)});
   if(!idx.length)return"";

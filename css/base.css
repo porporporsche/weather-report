@@ -162,3 +162,5 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 .spin{display:inline-block;animation:spin 1s linear infinite}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 
+.chip.relA{background:var(--lo-bg);color:var(--lo)}.chip.relB{background:var(--mid-bg);color:var(--mid)}.chip.relC{background:var(--hi-bg);color:var(--hi)}.chip.relN{background:var(--line);color:var(--muted)}
+.relnote{font-size:12px;color:var(--muted);margin:6px 2px 0;line-height:1.6}
