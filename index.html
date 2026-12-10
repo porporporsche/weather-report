@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Zen+Old+Mincho:wght@400;700&family=Cormorant+Garamond:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Zen+Old+Mincho:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Klee+One:wght@600&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/retro.css">
@@ -127,14 +127,16 @@
     <p class="relnote">信頼度：<b>A</b> 4モデルの最高気温の差が2℃未満で、雨の有無も一致　<b>B</b> 差が4℃未満で、雨の判断が割れたのは1モデルまで　<b>C</b> それ以外（予報が外れやすい）</p>
   </section>
 
-  <section class="retro a-retro" aria-label="アナログ計器で見る天気">
-    <div class="retro-head"><span class="retro-plate">WEATHER STATION</span><span class="retro-sub">気象観測所</span></div>
-    <div class="retro-grid">
-      <figure class="ri ri-baro"><div id="retroBaro"></div><figcaption id="retroBaroCap"></figcaption></figure>
+  <section class="retro a-retro" aria-label="山小屋の計器で見る天気">
+    <div class="hut-plate"><span class="retro-plate">BERGHÜTTE</span><span class="retro-sub">山小屋の気象台 ・ <span id="retroPlace"></span></span></div>
+    <div class="hut-win wood"><div class="hut-glass" id="hutWindow"></div><div class="hut-sill wood" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <div class="hut-grid">
+      <figure class="ri ri-baro"><div class="plaque wood-v" id="retroBaro"></div><figcaption id="retroBaroCap"></figcaption></figure>
+      <figure class="ri ri-house"><div id="hutHouse"></div><div class="shelf wood" aria-hidden="true"></div><figcaption id="hutHouseCap"></figcaption></figure>
+      <div class="ri ri-signs"><div class="post wood-v" aria-hidden="true"></div><div class="signs" id="hutSigns"></div></div>
       <figure class="ri ri-thermo"><div id="retroThermo"></div><figcaption id="retroThermoCap"></figcaption></figure>
-      <figure class="ri ri-hygro"><div id="retroHygro"></div><figcaption id="retroHygroCap"></figcaption></figure>
       <figure class="ri ri-wind"><div id="retroWind"></div><figcaption id="retroWindCap"></figcaption></figure>
-      <div class="ri ri-card"><div class="retro-card" id="retroCard"></div></div>
+      <div class="ri ri-board"><div class="board wood"><div class="chalk"><span class="chalk-h">小屋番より</span><span class="chalk-q" id="hutQuote"></span><span class="chalk-d" id="hutDays"></span></div></div></div>
     </div>
   </section>
 
@@ -142,6 +144,7 @@
     <div id="updated"></div>
     <div>予報: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（CC BY 4.0）経由で 気象庁・ECMWF・NOAA GFS・ドイツ気象局 ICON のモデルを比較。地名: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener">BigDataCloud</a>。雨雲: 日本国内は <a href="https://www.jma.go.jp/bosai/nowc/" target="_blank" rel="noopener">気象庁 高解像度降水ナウキャスト</a>、海外は <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>。地図: © OpenStreetMap contributors。</div>
     <div>気圧の影響度は、その日の6時間以内の気圧低下量から出した目安です（6hPa以上で大、3hPa以上で中）。</div>
+    <div>生活の指数の大気の質は Open-Meteo の大気質予報（CAMS）、平年比は1991〜2020年の再解析データ（ERA5）の同じ時期の平均です。熱中症の暑さ指数は気温と湿度からの推定値です。</div>
   </footer>
 </div>
 
@@ -160,11 +163,14 @@
 <script src="js/chart.js"></script>
 <script src="js/run.js"></script>
 <script src="js/retro.js"></script>
+<script src="js/hut-lines.js"></script>
+<script src="js/hut.js"></script>
 <script src="js/nowcast.js"></script>
 <script src="js/indices.js"></script>
 <script src="js/prefs.js"></script>
 <script src="js/alerts.js"></script>
 <script src="js/runfind.js"></script>
+<script src="js/normals.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

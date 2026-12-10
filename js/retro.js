@@ -20,8 +20,9 @@ function glass(cx,cy,r){return `<path d="M${cx-r*0.7},${cy-r*0.45} A${r} ${r} 0 
 function barometerSVG(p,prev){
   const cx=150,cy=150,lo=960,hi=1060,A=v=>-135+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*270;
   let g=bezel(cx,cy,146,"b");
-  const zones=[[960,980,"暴風雨"],[980,1000,"雨"],[1000,1020,"変わりやすい"],[1020,1040,"晴"],[1040,1060,"快晴"]];
-  zones.forEach(([a,b,t],i)=>{const [x,y]=RP(cx,cy,i===2?66:70,A((a+b)/2));g+=`<text x="${x}" y="${y+5}" class="rz${i===2?" sm":""}" text-anchor="middle">${t}</text>`});
+  // 山小屋の晴雨計：ドイツ語の目盛りに日本語を小さく添える
+  const zones=[[960,980,"Sturm","嵐"],[980,1000,"Regen","雨"],[1000,1020,"Veränderlich","変わりやすい"],[1020,1040,"Schön","晴"],[1040,1060,"Sehr trocken","快晴"]];
+  zones.forEach(([a,b,de,ja])=>{const [x,y]=RP(cx,cy,72,A((a+b)/2));g+=`<text x="${x}" y="${y+2}" class="rde" text-anchor="middle">${de}</text><text x="${x}" y="${y+15}" class="rz sm" text-anchor="middle">${ja}</text>`});
   for(let v=lo;v<=hi;v+=2){const mj=v%10===0,[x1,y1]=RP(cx,cy,mj?110:116,A(v)),[x2,y2]=RP(cx,cy,126,A(v));g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2b2118" stroke-width="${mj?1.8:0.8}"/>`;}
   for(let v=lo;v<=hi;v+=10){const [x,y]=RP(cx,cy,100,A(v));g+=`<text x="${x}" y="${y+4}" class="rn" text-anchor="middle">${v}</text>`}
   g+=`<path d="M${RP(cx,cy,128,-135).join(" ")} A128 128 0 1 1 ${RP(cx,cy,128,135).join(" ")}" fill="none" stroke="#2b2118" stroke-width="1"/>`;
@@ -48,17 +49,6 @@ function thermoSVG(t,dp){
   if(dp!=null){const y=Y(dp);g+=`<polygon points="78,${y} 86,${y-5} 86,${y+5}" fill="#2c4f7c"/>`}
   return `<svg viewBox="0 0 140 300" role="img" aria-label="温度計 ${f1(t)}度、露点${dp!=null?Math.round(dp):"不明"}度">${g}</svg>`;
 }
-function hygroSVG(h){
-  const cx=100,cy=104,A=v=>-120+v/100*240;
-  let g=bezel(cx,cy,96,"h");
-  const band=(a,b,col)=>{const [x1,y1]=RP(cx,cy,70,A(a)),[x2,y2]=RP(cx,cy,70,A(b));return `<path d="M${x1} ${y1} A70 70 0 ${A(b)-A(a)>180?1:0} 1 ${x2} ${y2}" stroke="${col}" stroke-width="9" fill="none" opacity=".8"/>`};
-  g+=band(0,40,"#c99a2e")+band(40,65,"#4f6b2d")+band(65,100,"#2c4f7c");
-  for(let v=0;v<=100;v+=5){const mj=v%20===0,[x1,y1]=RP(cx,cy,mj?74:78,A(v)),[x2,y2]=RP(cx,cy,84,A(v));g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2b2118" stroke-width="${mj?1.5:.7}"/>`;if(mj){const [x,y]=RP(cx,cy,56,A(v));g+=`<text x="${x}" y="${y+4}" class="rn sm" text-anchor="middle">${v}</text>`}}
-  [[20,"乾燥"],[52,"快適"],[82,"多湿"]].forEach(([v,t])=>{const [x,y]=RP(cx,cy,38,A(v));g+=`<text x="${x}" y="${y+4}" class="rz sm" text-anchor="middle">${t}</text>`});
-  g+=`<text x="${cx}" y="${cy+44}" class="rt sm" text-anchor="middle">湿 度 計</text><text x="${cx}" y="${cy+62}" class="rv" text-anchor="middle">${Math.round(h)}%</text>`;
-  g+=needle(cx,cy,78,16,A(h),"main",4.5)+`<circle cx="${cx}" cy="${cy}" r="6" fill="url(#brh)" stroke="#5e4318"/>`+glass(cx,cy,86);
-  return `<svg viewBox="0 0 200 200" role="img" aria-label="湿度計 ${Math.round(h)}パーセント">${g}</svg>`;
-}
 function windSVG(ms,dir){
   const cx=100,cy=100;let g=bezel(cx,cy,96,"w");
   for(let i=0;i<32;i++){const mj=i%2===0,[x1,y1]=RP(cx,cy,mj?74:78,i*11.25),[x2,y2]=RP(cx,cy,84,i*11.25);g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2b2118" stroke-width="${mj?1.2:.6}"/>`}
@@ -80,17 +70,10 @@ function renderRetro(main){
   $("retroBaroCap").innerHTML=`<b>${f1(p)}</b> hPa　3時間前より ${dlt>=0?"+":"−"}${f1(Math.abs(dlt))}（${tend}）<br><span>金の針＝3時間前　「${forecast}」</span>`;
   $("retroThermo").innerHTML=thermoSVG(c.temperature_2m,c.dew_point_2m);
   $("retroThermoCap").innerHTML=`気温 <b>${f1(c.temperature_2m)}</b>℃<br><span>体感 ${R(c.apparent_temperature)}℃ ・ <b style="font-size:inherit;color:#9cc3f0">◀</b>露点 ${R(c.dew_point_2m)}℃</span>`;
-  $("retroHygro").innerHTML=hygroSVG(c.relative_humidity_2m);
-  $("retroHygroCap").innerHTML=`湿度 <b>${R(c.relative_humidity_2m)}</b>%`;
   $("retroWind").innerHTML=windSVG(c.wind_speed_10m||0,c.wind_direction_10m||0);
   $("retroWindCap").innerHTML=`${dirJ(c.wind_direction_10m)}の風 <b>${f1(c.wind_speed_10m||0)}</b>m/s<br><span>風力${bf}（${bn}）</span>`;
-  const line=i=>`${esc(wmo(d.weather_code[i])[0])}　最高 ${R(d.temperature_2m_max[i])}℃ ／ 最低 ${R(d.temperature_2m_min[i])}℃　降水 ${d.precipitation_probability_max[i]??"—"}%`;
-  const now=new Date(); const wd="日月火水木金土";
-  $("retroCard").innerHTML=`<div class="rc-h">天 気 予 報</div>
-    <div class="rc-d">${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日（${wd[now.getDay()]}）${String(now.getHours()).padStart(2,"0")}時${String(now.getMinutes()).padStart(2,"0")}分</div>
-    <div class="rc-l"><span>本日</span>${line(0)}</div><div class="rc-l"><span>明日</span>${line(1)}</div>
-    <div class="rc-l"><span>いま</span>${esc(wmo(c.weather_code)[0])}　${f1(c.temperature_2m)}℃　${f1(p)}hPa</div>
-    <div class="rc-f">― <span id="retroPlace">${esc(cur().name)}</span> ―</div>`;
+  const rp=$("retroPlace");if(rp)rp.textContent=cur().name;
+  renderHut(main);
   if(retroVisible())swingNeedles();
 }
 function retroVisible(){const el=document.querySelector(".a-retro");return el&&el.offsetParent!==null}
