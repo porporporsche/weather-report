@@ -163,3 +163,10 @@
 .pd-react-drink[data-drink="sake"] .pd-cup{transform-origin:60px 45px;animation:pd-sake 1.4s ease-in-out 2}
 @keyframes pd-sake{0%,100%{transform:translateY(1px) rotate(0)}50%{transform:translateY(-1px) rotate(-14deg)}}
 @media (prefers-reduced-motion:reduce){.pd-react-drink[data-drink] .pd-drink{animation:none!important}}
+
+/* お酒の場面ののぼり「ちょい呑み営業中」 */
+.pd-nobori{opacity:0;transition:opacity .25s}
+.pd-react-drink .pd-nobori{opacity:1}
+.pd-react-drink .pd-flag{transform-origin:4px -28px;animation:pd-flag 1.4s ease-in-out infinite alternate}
+@keyframes pd-flag{from{transform:skewY(0)}to{transform:skewY(-2.5deg)}}
+.retro svg .pd-nob-t text{fill:#fff;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:700}
