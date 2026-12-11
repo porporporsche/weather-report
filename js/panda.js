@@ -68,7 +68,7 @@ function hutPanda({wx="cloud",night=false}={}){
       <g class="pd-cup"><path d="M54.5 39 h11 l-1.6 6.4 h-7.8 z" fill="#f7f3ea" ${line}/><path d="M55.3 41.6 h9.4" stroke="#3d6fb6" stroke-width="1.1"/><path d="M55.6 39.6 h8.8" stroke="#e8d27a" stroke-width="1.2"/></g>
       ${paw(52,51,-20)}${paw(68,51,20)}${eyesHappy}<circle cx="48.5" cy="38" r="3.6" fill="#ff5c7a" opacity=".75"/><circle cx="71.5" cy="38" r="3.6" fill="#ff5c7a" opacity=".75"/></g>`;
   // お酒の場面の横に立てる、のぼり「ちょい呑み営業中」（縦書き）
-  const nobori=`<g class="pd-nobori" aria-hidden="true" transform="translate(-24 0)">
+  const nobori=`<g class="pd-nobori" aria-hidden="true" transform="translate(-12 0)">
       <rect x="-1.5" y="71" width="9" height="4" rx="1" fill="#5a3b22"/><path d="M3 -30 V72" stroke="#3a2a1c" stroke-width="1.6" stroke-linecap="round"/><path d="M3 -28.5 h15" stroke="#3a2a1c" stroke-width="1.3" stroke-linecap="round"/>
       <g class="pd-flag"><rect x="4.5" y="-27.5" width="13" height="84" fill="#c8323a" stroke="#8e1f26" stroke-width=".6"/><rect x="4.5" y="-27.5" width="13" height="3" fill="#fff"/><rect x="4.5" y="53.5" width="13" height="3" fill="#fff"/>
         ${[-20,-4,12,28,44].map(y=>`<path d="M4.5 ${y} q-2.2 2 0 4" stroke="#fff" stroke-width="1" fill="none"/>`).join("")}

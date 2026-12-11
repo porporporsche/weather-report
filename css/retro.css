@@ -170,3 +170,4 @@
 .pd-react-drink .pd-flag{transform-origin:4px -28px;animation:pd-flag 1.4s ease-in-out infinite alternate}
 @keyframes pd-flag{from{transform:skewY(0)}to{transform:skewY(-2.5deg)}}
 .retro svg .pd-nob-t text{fill:#fff;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:700}
+@media (max-width:360px){.hut-glass .hut-panda{height:41%;right:2%}}

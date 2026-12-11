@@ -20,7 +20,7 @@ function pandaReact(svg){
   PD_LAST=r;svg.dataset.drink=drink;
   const say=r==="drink"?(night?"寝る前に一杯…":DRINK_LINES[drink][Math.floor(Math.random()*DRINK_LINES[drink].length)]):r==="love"?"だいすき！":lines[Math.floor(Math.random()*lines.length)];
   const t=svg.querySelector(".pd-say-text"),box=svg.querySelector(".pd-say-box");
-  if(t&&box){t.textContent=say;const w=Math.max(36,say.length*10.2+16),x=Math.min(66-w/2,74-w*.35);box.setAttribute("width",w.toFixed(1));box.setAttribute("x",x.toFixed(1));t.setAttribute("x",(x+w/2).toFixed(1));}
+  if(t&&box){t.textContent=say;const fs=r==="drink"&&say.length>8?9:10;t.setAttribute("font-size",fs);const w=Math.max(36,say.length*(fs+.2)+16);let x=Math.min(66-w/2,74-w*.35);if(r==="drink")x=Math.max(8,Math.min(x,128-w));box.setAttribute("width",w.toFixed(1));box.setAttribute("x",x.toFixed(1));t.setAttribute("x",(x+w/2).toFixed(1));}
   svg.classList.remove("pd-react","pd-react-jump","pd-react-spin","pd-react-talk","pd-react-love","pd-react-sleepy","pd-react-drink");
   void svg.getBoundingClientRect();
   svg.classList.add("pd-react","pd-react-"+r);
